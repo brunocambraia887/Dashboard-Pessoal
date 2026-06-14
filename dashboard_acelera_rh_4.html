@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Bruno Coutinho · Acelera RH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--surface:#FFFFFF;--surface2:#F0EDE6;--border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);--text:#1A1A18;--text2:#6B6860;--text3:#A8A49E;--accent:#1A3A2A;--accent2:#2D6148;--accent-light:#E8F0EB;--gold:#8B6914;--gold-light:#F5EED8;--red:#8B2020;--red-light:#F5E8E8;--blue:#1A3050;--blue-light:#E8EEF5;--radius:12px;--radius-sm:8px;--shadow:0 1px 3px rgba(0,0,0,0.06),0 4px 12px rgba(0,0,0,0.04)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:var(--accent);color:#fff;padding:28px 20px;display:flex;flex-direction:column;gap:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.main{padding:28px 32px;overflow-x:hidden;display:none}
+.main.active{display:block}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.logo-mark{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:18px;color:#fff}
+.logo-text{font-size:13px;font-weight:500;color:rgba(255,255,255,0.9);line-height:1.3}
+.logo-sub{font-size:11px;color:rgba(255,255,255,0.5)}
+.book-card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius);padding:14px;margin-bottom:18px}
+.book-month{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,0.45);margin-bottom:6px;font-weight:500}
+.book-title{font-family:'DM Serif Display',serif;font-size:13px;color:#fff;line-height:1.4;margin-bottom:3px}
+.book-author{font-size:11px;color:rgba(255,255,255,0.45);margin-bottom:10px}
+.book-insight{background:rgba(255,255,255,0.06);border-left:2px solid rgba(255,255,255,0.3);padding:8px 10px;font-size:11px;color:rgba(255,255,255,0.8);line-height:1.5;margin-bottom:8px;cursor:pointer;transition:background .15s}
+.book-insight:hover{background:rgba(255,255,255,0.1)}
+.book-insight-label{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,0.35);margin-bottom:3px;font-weight:500}
+.book-insight-text{font-style:italic}
+.insight-nav{display:flex;gap:5px}
+.insight-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.25);cursor:pointer;transition:background .15s}
+.insight-dot.active{background:rgba(255,255,255,0.8)}
+.sidebar-nav{margin-bottom:16px}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,0.35);margin-bottom:6px;font-weight:500;padding:0 4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius-sm);font-size:13px;color:rgba(255,255,255,0.65);cursor:pointer;transition:all .15s;margin-bottom:2px}
+.nav-item:hover{background:rgba(255,255,255,0.08);color:#fff}
+.nav-item.active{background:rgba(255,255,255,0.12);color:#fff}
+.nav-icon{font-size:14px;width:18px;text-align:center;flex-shrink:0}
+.nav-badge{margin-left:auto;background:rgba(255,255,255,0.15);border-radius:99px;font-size:10px;padding:1px 6px;color:rgba(255,255,255,0.8)}
+.sidebar-footer{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;color:rgba(255,255,255,0.3);text-align:center;line-height:1.6}
+.main-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;gap:16px;flex-wrap:wrap}
+.main-header h1{font-family:'DM Serif Display',serif;font-size:26px;font-weight:400;color:var(--text);line-height:1.2}
+.main-header-sub{font-size:13px;color:var(--text2);margin-top:4px}
+.header-actions{display:flex;gap:8px;flex-shrink:0}
+.btn{padding:8px 16px;border-radius:var(--radius-sm);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-weight:500}
+.btn:hover{background:var(--surface2)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent2);border-color:var(--accent2)}
+.btn-sm{padding:5px 12px;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.kpi-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;font-weight:500}
+.kpi-val{font-size:26px;font-weight:300;color:var(--text);line-height:1;margin-bottom:4px;font-family:'DM Serif Display',serif}
+.kpi-sub{font-size:11px;color:var(--text2)}
+.kpi-bar{height:3px;background:var(--surface2);border-radius:99px;margin-top:10px;overflow:hidden}
+.kpi-fill{height:100%;border-radius:99px}
+.grid-main{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+.grid-left{display:flex;flex-direction:column;gap:16px}
+.grid-right{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.card-head{display:flex;align-items:center;gap:10px;padding:13px 18px 11px;border-bottom:1px solid var(--border)}
+.card-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.card-head h2{font-size:13px;font-weight:600;color:var(--text)}
+.badge-count{margin-left:auto;font-size:11px;color:var(--text2);background:var(--surface2);padding:2px 8px;border-radius:99px}
+.card-body{padding:14px 18px}
+.task-item{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)}
+.task-item:last-child{border-bottom:none;padding-bottom:0}
+.task-item:first-child{padding-top:0}
+.chk{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border2);flex-shrink:0;margin-top:2px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;background:transparent}
+.chk.done{background:var(--accent2);border-color:var(--accent2)}
+.chk.done::after{content:'';display:block;width:8px;height:5px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.task-body{flex:1;min-width:0}
+.task-text{font-size:13px;color:var(--text);line-height:1.4}
+.task-text.done{text-decoration:line-through;color:var(--text3)}
+.task-meta{display:flex;gap:6px;margin-top:3px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:99px;font-weight:500}
+.tag-rh{background:#F5E8E8;color:#8B2020}
+.tag-mkt{background:#F5EED8;color:#8B6914}
+.tag-neg{background:#E8EEF5;color:#1A3050}
+.tag-acc{background:#E8F0EB;color:#1A3A2A}
+.tag-pes{background:#F0EDE6;color:#6B6860}
+.priority{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.p-high{background:#CC3333}.p-mid{background:#CC8800}.p-low{background:#55AA77}
+.add-task-wrap{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.add-task-wrap input,.modal input,.modal select,.modal textarea{padding:8px 12px;border-radius:var(--radius-sm);border:1px solid var(--border2);font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);outline:none;transition:border .15s}
+.add-task-wrap input{flex:1}
+.add-task-wrap input:focus,.modal input:focus,.modal select:focus,.modal textarea:focus{border-color:var(--accent2)}
+.add-task-wrap select{padding:8px 10px;font-size:12px;color:var(--text2);cursor:pointer}
+.progress-wrap{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.progress-header{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:5px}
+.progress-bar{height:5px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent2);border-radius:99px;transition:width .4s}
+.pomo-display{text-align:center;padding:18px 0 12px}
+.pomo-time{font-family:'DM Mono',monospace;font-size:46px;font-weight:400;color:var(--text);letter-spacing:-.02em;line-height:1;margin-bottom:5px}
+.pomo-label{font-size:12px;color:var(--text2);margin-bottom:14px}
+.pomo-progress{height:4px;background:var(--surface2);border-radius:99px;margin-bottom:14px;overflow:hidden}
+.pomo-fill{height:100%;background:var(--accent2);border-radius:99px;transition:width .5s linear}
+.pomo-btns{display:flex;gap:8px;justify-content:center}
+.pomo-sessions{display:flex;gap:5px;justify-content:center;margin-top:10px}
+.session-dot{width:8px;height:8px;border-radius:50%;background:var(--surface2)}
+.session-dot.filled{background:var(--accent2)}
+.block-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius-sm);margin-bottom:5px;background:var(--bg)}
+.block-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.block-info{flex:1;min-width:0}
+.block-title{font-size:12px;font-weight:500;color:var(--text)}
+.block-time{font-size:11px;color:var(--text3)}
+.block-badge{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:500}
+.bb-now{background:var(--accent-light);color:var(--accent2)}
+.bb-next{background:var(--gold-light);color:var(--gold)}
+.bb-done{background:var(--surface2);color:var(--text3)}
+.notif{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:var(--radius-sm);background:var(--bg);margin-bottom:5px;border-left:3px solid transparent}
+.notif-neg{border-left-color:#CC3333}
+.notif-gold{border-left-color:#CC8800}
+.notif-green{border-left-color:var(--accent2)}
+.notif-text{font-size:12px;color:var(--text);line-height:1.4}
+.notif-label{font-size:10px;color:var(--text3);margin-top:2px}
+.sec-label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);font-weight:500;margin-bottom:8px;margin-top:4px}
+
+
+/* ── RITUALS ─────────────────────────────────────────── */
+.ritual-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.ritual-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.ritual-icon-wrap{font-size:22px;margin-bottom:6px}
+.ritual-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.ritual-sub{font-size:11px;color:var(--text3);margin-bottom:10px}
+.ritual-today{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ritual-chk{width:32px;height:32px;border-radius:8px;border:1.5px solid var(--border2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .15s;background:transparent}
+.ritual-chk.done{background:var(--accent2);border-color:var(--accent2)}
+.ritual-chk.done::after{content:'✓';color:#fff;font-size:15px;font-weight:600}
+.ritual-today-label{font-size:12px;color:var(--text2)}
+.month-grid{display:flex;flex-wrap:wrap;gap:3px}
+.mday{width:22px;height:22px;border-radius:4px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--text3);cursor:pointer;transition:all .12s;user-select:none}
+.mday:hover{border-color:var(--accent2)}
+.mday.done{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.mday.today{border-color:var(--gold);color:var(--gold);font-weight:600}
+.mday.today.done{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.ritual-stats{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.ritual-stat-val{font-family:'DM Serif Display',serif;font-size:20px;color:var(--accent2)}
+.ritual-stat-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}
+.ritual-streak{font-size:11px;color:var(--gold);font-weight:500}
+
+/* ── SCORECARD ───────────────────────────────────────── */
+.score-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.score-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.score-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.score-icon{font-size:18px}
+.score-name{font-size:12px;font-weight:600;color:var(--text)}
+.score-desc{font-size:11px;color:var(--text3);margin-bottom:10px;line-height:1.4}
+.score-actions-list{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.score-action{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--bg);border-radius:6px;cursor:pointer}
+.score-action-chk{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--border2);flex-shrink:0;transition:all .12s;display:flex;align-items:center;justify-content:center}
+.score-action-chk.done{background:var(--accent2);border-color:var(--accent2)}
+.score-action-chk.done::after{content:'';display:block;width:7px;height:4px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.score-action-text{font-size:12px;color:var(--text);flex:1}
+.score-action-text.done{text-decoration:line-through;color:var(--text3)}
+.score-ring-wrap{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.score-ring{position:relative;width:44px;height:44px;flex-shrink:0}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring-val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--accent2)}
+.score-ring-label{font-size:11px;color:var(--text2);line-height:1.4}
+.score-ring-label strong{font-size:13px;color:var(--text);display:block}
+
+/* ── MODAL ───────────────────────────────────────────── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:100;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius);width:480px;max-width:95vw;padding:24px;box-shadow:0 8px 32px rgba(0,0,0,0.15)}
+.modal h3{font-size:16px;font-weight:600;margin-bottom:16px}
+.modal label{font-size:12px;color:var(--text2);display:block;margin-bottom:4px;margin-top:12px;font-weight:500}
+.modal input,.modal select{width:100%}
+.modal textarea{width:100%;resize:vertical;min-height:70px}
+.modal-actions{display:flex;gap:8px;margin-top:20px;justify-content:flex-end}
+.toast{position:fixed;bottom:24px;right:24px;z-index:200;background:var(--text);color:#fff;padding:10px 16px;border-radius:var(--radius-sm);font-size:13px;opacity:0;transform:translateY(8px);transition:all .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:1100px){.layout{grid-template-columns:220px 1fr}.grid-main{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.sidebar{position:static;height:auto}.main{padding:16px}.kpis{grid-template-columns:repeat(2,1fr)}.ritual-grid,.score-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ══ SIDEBAR ══════════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">A</div>
+    <div><div class="logo-text">Bruno Coutinho</div><div class="logo-sub">Sócio · Acelera RH</div></div>
+  </div>
+
+  <div class="book-card">
+    <div class="book-month">📖 Livro de maio 2026</div>
+    <div class="book-title">Deep Work</div>
+    <div class="book-author">Cal Newport</div>
+    <div class="book-insight" id="insight-box" onclick="nextInsight()">
+      <div class="book-insight-label" id="insight-label"></div>
+      <div class="book-insight-text" id="insight-text"></div>
+    </div>
+    <div class="insight-nav" id="insight-nav"></div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-label">Painel</div>
+    <div class="nav-item active" onclick="showSection('dashboard',this)"><span class="nav-icon">⚡</span>Dia a dia</div>
+    <div class="nav-item" onclick="showSection('rituals',this)"><span class="nav-icon">🌿</span>Rituais pessoais</div>
+    <div class="nav-item" onclick="showSection('scorecard',this)"><span class="nav-icon">🏆</span>Scorecard profissional</div>
+    <div class="nav-item" onclick="showSection('backlog',this)"><span class="nav-icon">📋</span>Backlog completo<span class="nav-badge" id="back-count">0</span></div>
+  </div>
+
+  <div class="sidebar-footer">Acelera RH · Dashboard v2.0<br>Atualizado: <span id="last-update"></span></div>
+</aside>
+
+<!-- ══ DASHBOARD ═════════════════════════════════════════ -->
+<main class="main active" id="main-dashboard">
+  <div class="main-header">
+    <div><h1 id="greeting">Bom dia, Bruno.</h1><div class="main-header-sub" id="date-display"></div></div>
+    <div class="header-actions">
+      <button class="btn" onclick="openModal('task')">+ Nova tarefa</button>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpi-grid"></div>
+
+  <div class="grid-main">
+    <div class="grid-left">
+      <div class="card">
+        <div class="card-head"><div class="card-icon" style="background:#E8F0EB">🎯</div><h2>Foco do dia — top 3</h2><span class="badge-count" id="focus-badge">0/3</span></div>
+        <div class="card-body">
+          <div id="focus-list"></div>
+          <div class="add-task-wrap">
+            <input type="text" id="focus-input" placeholder="Adicionar ao foco de hoje…"/>
+            <select id="focus-cat"><option value="neg">Negócio</option><option value="rh">RH</option><option value="mkt">Marketing</option><option value="acc">Acelera RH</option><option value="pes">Pessoal</option></select>
+            <button class="btn btn-primary" onclick="addFocusTask()">+</button>
+          </div>
+          <div class="progress-wrap"><div class="progress-header"><span>Progresso</span><span id="focus-pct">0%</span></div><div class="progress-bar"><div class="progress-fill" id="focus-bar" style="width:0%"></div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-icon" style="background:#F5E8E8">🔴</div><h2>Urgente — essa semana</h2><span class="badge-count" id="urg-badge">0</span></div>
+        <div class="card-body" id="urg-list"></div>
+      </div>
+
+      <!-- CLIENTES -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon" style="background:#E8EEF5">📞</div>
+          <h2>Contatos do dia</h2>
+          <span class="badge-count" id="clients-badge">0 hoje</span>
+        </div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+            <div style="background:var(--bg);border-radius:var(--radius-sm);padding:10px 12px;text-align:center">
+              <div style="font-family:'DM Serif Display',serif;font-size:28px;font-weight:300;color:var(--blue);line-height:1" id="clients-today-count">0</div>
+              <div style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin-top:3px">Hoje</div>
+            </div>
+            <div style="background:var(--bg);border-radius:var(--radius-sm);padding:10px 12px;text-align:center">
+              <div style="font-family:'DM Serif Display',serif;font-size:28px;font-weight:300;color:var(--accent2);line-height:1" id="clients-week-count">0</div>
+              <div style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin-top:3px">Esta semana</div>
+            </div>
+          </div>
+          <div id="clients-list"></div>
+          <div class="add-task-wrap" style="margin-top:10px;padding-top:10px">
+            <input type="text" id="client-input" placeholder="Nome do cliente ou empresa…"/>
+            <button class="btn btn-primary" onclick="addClient()">+</button>
+          </div>
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);display:flex;align-items:center;gap:6px">
+            <span id="clients-week-label"></span>
+            <span style="margin-left:auto;cursor:pointer;color:var(--text3);text-decoration:underline;font-size:11px" onclick="clearDoneClients()">Limpar concluídos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid-right">
+      <div class="card">
+        <div class="card-head"><div class="card-icon" style="background:#E8EEF5">⏱</div><h2>Pomodoro</h2></div>
+        <div class="card-body">
+          <div class="pomo-display">
+            <div class="pomo-time" id="pomo-time">25:00</div>
+            <div class="pomo-label" id="pomo-label">Pronto para começar</div>
+            <div class="pomo-progress"><div class="pomo-fill" id="pomo-fill" style="width:100%"></div></div>
+            <div class="pomo-btns">
+              <button class="btn btn-primary" id="pomo-start" onclick="pomodoroStart()">▶ Iniciar</button>
+              <button class="btn" id="pomo-pause" onclick="pomodoroPause()" style="display:none">⏸ Pausar</button>
+              <button class="btn" onclick="pomodoroReset()">↺</button>
+            </div>
+            <div class="pomo-sessions" id="pomo-sessions"></div>
+          </div>
+          <div class="sec-label">Dica Deep Work</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.6" id="pomo-tip"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-icon" style="background:#F5EED8">🔔</div><h2>Alertas</h2></div>
+        <div class="card-body" id="alerts-list"></div>
+      </div>
+      <!-- PROSPECÇÃO — clientes para contatar -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon" style="background:#E8F0EB">🎯</div>
+          <h2>Clientes para contatar</h2>
+          <span class="badge-count" id="prospect-badge">0 pendentes</span>
+        </div>
+        <div class="card-body">
+          <!-- meta semana -->
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+              <span style="font-size:11px;color:var(--text2);font-weight:500">Meta semanal de visitas</span>
+              <span style="font-size:11px;color:var(--text2)" id="prospect-meta-label">0 / 10</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="prospect-meta-bar" style="width:0%"></div></div>
+            <div style="font-size:10px;color:var(--text3);margin-top:4px" id="prospect-week-label"></div>
+          </div>
+          <div id="prospect-list"></div>
+          <div class="add-task-wrap" style="margin-top:10px;padding-top:10px">
+            <input type="text" id="prospect-input" placeholder="Nome do cliente ou empresa…"/>
+            <button class="btn btn-primary" onclick="addProspect()">+</button>
+          </div>
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:flex;justify-content:flex-end">
+            <span style="cursor:pointer;color:var(--text3);text-decoration:underline;font-size:11px" onclick="clearDoneProspects()">Limpar contatados</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+<!-- ══ RITUAIS PESSOAIS ═══════════════════════════════════ -->
+<main class="main" id="main-rituals">
+  <div class="main-header">
+    <div><h1>Rituais pessoais</h1><div class="main-header-sub" id="ritual-month-label"></div></div>
+    <button class="btn" onclick="openModal('ritual')">+ Novo ritual</button>
+  </div>
+  <div class="ritual-grid" id="ritual-grid"></div>
+</main>
+
+<!-- ══ SCORECARD PROFISSIONAL ════════════════════════════ -->
+<main class="main" id="main-scorecard">
+  <div class="main-header">
+    <div><h1>Scorecard profissional</h1><div class="main-header-sub">Ações diárias que constroem resultado e produtividade ao longo do mês</div></div>
+  </div>
+  <div class="score-grid" id="score-grid"></div>
+  <div style="margin-top:16px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);max-width:780px">
+    <div class="sec-label">Calendário do mês — execução diária</div>
+    <div id="score-calendar"></div>
+  </div>
+</main>
+
+<!-- ══ BACKLOG ════════════════════════════════════════════ -->
+<main class="main" id="main-backlog">
+  <div class="main-header">
+    <div><h1>Backlog completo</h1><div class="main-header-sub">Todas as tarefas organizadas por categoria</div></div>
+    <button class="btn btn-primary" onclick="openModal('task')">+ Nova tarefa</button>
+  </div>
+  <div id="backlog-cats"></div>
+</main>
+
+<!-- ══ MODALS ═════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-task">
+  <div class="modal">
+    <h3>Nova tarefa</h3>
+    <label>Descrição</label><input type="text" id="mt-text" placeholder="Ex: Responder proposta Ogea…"/>
+    <label>Categoria</label>
+    <select id="mt-cat"><option value="neg">Negócio</option><option value="rh">RH</option><option value="mkt">Marketing</option><option value="acc">Acelera RH</option><option value="pes">Pessoal</option></select>
+    <label>Prioridade</label>
+    <select id="mt-pri"><option value="high">Alta — urgente esta semana</option><option value="mid">Média — próximas 2 semanas</option><option value="low">Baixa — backlog</option></select>
+    <label>Adicionar ao foco do dia?</label>
+    <select id="mt-focus"><option value="no">Não — vai para backlog</option><option value="yes">Sim — foco de hoje</option></select>
+    <div class="modal-actions"><button class="btn" onclick="closeModal('task')">Cancelar</button><button class="btn btn-primary" onclick="saveTask()">Salvar</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-ritual">
+  <div class="modal">
+    <h3>Novo ritual pessoal</h3>
+    <label>Nome</label><input type="text" id="mr-name" placeholder="Ex: Meditação, Leitura…"/>
+    <label>Ícone (emoji)</label><input type="text" id="mr-icon" placeholder="🧘" maxlength="2"/>
+    <label>Descrição curta</label><input type="text" id="mr-desc" placeholder="Ex: 10 min pela manhã"/>
+    <div class="modal-actions"><button class="btn" onclick="closeModal('ritual')">Cancelar</button><button class="btn btn-primary" onclick="saveRitual()">Adicionar</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══ DADOS ══════════════════════════════════════════════════
+const BOOK={month:'Maio 2026',insights:[
+  {label:'Regra #1 — Trabalho profundo',text:'A capacidade de focar sem distrações em tarefa cognitivamente exigente é a habilidade mais valiosa da economia moderna — e cada vez mais rara.'},
+  {label:'Regra #2 — Abrace o tédio',text:'Concentração é músculo. Não verifique o celular toda vez que se entedia. Deixe a mente descansar — é aí que surgem as melhores ideias estratégicas.'},
+  {label:'Regra #3 — Drene as redes sociais',text:'Antes de usar uma rede, aplique o teste do artesão: ela contribui substancialmente para o que importa? Se não, está drenando sua atenção.'},
+  {label:'Regra #4 — Limite o trabalho raso',text:'E-mails, reuniões sem pauta e Slack preenchem o dia sem criar valor real. Agende-os em blocos fixos e limite o tempo que ocupam na sua semana.'},
+  {label:'A equação de Newport',text:'"Alto desempenho = Tempo × Intensidade de foco." Não é sobre horas trabalhadas — é sobre qualidade de presença que você traz para cada hora.'},
+]};
+
+const deepWorkTips=['Reserve o primeiro bloco do dia para o trabalho mais difícil — antes de abrir o e-mail.','Feche o dia com um ritual de encerramento: anote pendências e declare o trabalho concluído.','Defina onde e por quanto tempo vai trabalhar. Contexto fixo amplifica o foco.','Cada checagem de notificação pode interromper até 23 minutos de concentração profunda.','4 horas de deep work superam 8 horas de trabalho fragmentado em resultado e satisfação.'];
+
+const SCORE_CARDS=[
+  {id:'prosp',icon:'📞',name:'Prospecção ativa',desc:'Ações que geram novos negócios e receita para a Acelera RH',actions:[{id:'a1',text:'Enviei ou segui 1 proposta comercial hoje'},{id:'a2',text:'Fiz 1 contato novo de prospecção (LinkedIn, ligação ou e-mail)'},{id:'a3',text:'Atualizei o pipeline no Monday.com'},{id:'a4',text:'Registrei 1 insight de mercado ou sobre cliente'}]},
+  {id:'exec',icon:'⚡',name:'Execução & foco',desc:'Indicadores de produtividade e qualidade de presença',actions:[{id:'b1',text:'Concluí meu bloco de deep work sem interrupções'},{id:'b2',text:'Finalizei as 3 tarefas do foco do dia'},{id:'b3',text:'Não fui engolido pelo operacional (< 20% do tempo)'},{id:'b4',text:'Fiz uma decisão estratégica e documentei o raciocínio'}]},
+  {id:'people',icon:'🤝',name:'Liderança & pessoas',desc:'Desenvolver o time e a cultura da Acelera RH',actions:[{id:'c1',text:'Dei feedback direto e específico a alguém do time'},{id:'c2',text:'Alinhei expectativas com um(a) consultor(a) hoje'},{id:'c3',text:'Aprendi algo novo sobre R&S ou mercado de RH'},{id:'c4',text:'Registrei uma vitória do time no chat ou documento'}]},
+  {id:'growth',icon:'📈',name:'Crescimento pessoal',desc:'Hábitos que compõem o executivo de alta performance',actions:[{id:'d1',text:'Li ou ouvi algo de desenvolvimento (livro, podcast, artigo)'},{id:'d2',text:'Refleti sobre o dia (journaling ou revisão de metas)'},{id:'d3',text:'Tive uma conversa estratégica com mentor, sócio ou par'},{id:'d4',text:'Defini 1 melhoria de processo para implementar esta semana'}]},
+];
+
+const DEFAULT_RITUALS=[
+  {id:'ativ',icon:'🏃',name:'Atividade física',desc:'Correr, academia ou qualquer movimento'},
+  {id:'orca',icon:'🙏',name:'Oração / meditação',desc:'Momento de silêncio e intenção'},
+  {id:'alim',icon:'🥗',name:'Alimentação saudável',desc:'Dia sem processados ou fast food'},
+  {id:'leit',icon:'📚',name:'Leitura',desc:'30 min do livro do mês'},
+  {id:'sono',icon:'😴',name:'Sono de qualidade',desc:'Dormir antes das 23h'},
+  {id:'agua',icon:'💧',name:'Hidratação',desc:'2L de água no dia'},
+];
+
+// ── WEEK KEY HELPER ───────────────────────────────────────
+function getWeekKey(date){
+  const d=date||new Date();
+  // ISO week: Monday-based
+  const day=d.getDay()||7; // Sun=7
+  const mon=new Date(d);mon.setDate(d.getDate()-day+1);
+  return `${mon.getFullYear()}-W${String(mon.getMonth()+1).padStart(2,'0')}-${String(mon.getDate()).padStart(2,'0')}`;
+}
+
+let clients=JSON.parse(localStorage.getItem('ark2_clients')||'[]');
+let prospects=JSON.parse(localStorage.getItem('ark2_prospects')||'[]');
+// prospect: {id, name, weekKey, done, doneDate}
+// each client: {id, name, addedDate (YYYY-MM-DD), weekKey, done (bool), doneDate}
+
+let tasks=JSON.parse(localStorage.getItem('ark2_tasks')||'null')||[
+  {id:1,text:'Responder Vagas.com — enviar contrapartida',cat:'neg',pri:'high',focus:true,done:false},
+  {id:2,text:'Retornar ARIA Group (Fernando Vallinari)',cat:'neg',pri:'high',focus:true,done:false},
+  {id:3,text:'Aprovar post quarta-feira (calendário vazio)',cat:'mkt',pri:'high',focus:true,done:false},
+  {id:4,text:'Políticas de Remuneração e Benefícios — finalizar',cat:'rh',pri:'high',focus:false,done:false},
+  {id:5,text:'Revisar modelo de bonificação da equipe',cat:'rh',pri:'high',focus:false,done:false},
+  {id:6,text:'FUP Aegea + Berkley (Monday)',cat:'neg',pri:'high',focus:false,done:false},
+  {id:7,text:'Regularizar Sônia, Rui, Yohanna e Vânia (PF→PJ)',cat:'rh',pri:'high',focus:false,done:false},
+  {id:8,text:'Negociar contrato Recrutei',cat:'acc',pri:'high',focus:false,done:false},
+  {id:9,text:'Post sexta 22/05: recap APAS Show',cat:'mkt',pri:'high',focus:false,done:false},
+  {id:10,text:'Proposta Ogea — acompanhar aceite',cat:'neg',pri:'high',focus:false,done:false},
+  {id:11,text:'Estruturar Programa de Partnership',cat:'acc',pri:'mid',focus:false,done:false},
+  {id:12,text:'Agendar TownHall + conteúdo KPIs',cat:'rh',pri:'mid',focus:false,done:false},
+  {id:13,text:'Implementar réguas de nutrição de leads',cat:'mkt',pri:'mid',focus:false,done:false},
+  {id:14,text:'Contratar SDR comercial',cat:'neg',pri:'mid',focus:false,done:false},
+  {id:15,text:'Automatizações prioritárias no Monday',cat:'acc',pri:'mid',focus:false,done:false},
+  {id:16,text:'IRPF 2026 — verificar pendências',cat:'pes',pri:'mid',focus:false,done:false},
+];
+
+let rituals=JSON.parse(localStorage.getItem('ark2_rituals')||'null')||DEFAULT_RITUALS;
+// ritual checks: {ritualId: {YYYY-MM-DD: true}}
+let ritualChecks=JSON.parse(localStorage.getItem('ark2_rchecks')||'{}');
+// score checks: {cardId_actionId_YYYY-MM-DD: true}
+let scoreChecks=JSON.parse(localStorage.getItem('ark2_schecks')||'{}');
+let chatHistory=[];
+let nextId=tasks.reduce((m,t)=>Math.max(m,t.id),0)+1;
+let insightIdx=0;
+
+const catLabel={neg:'Negócio',rh:'RH',mkt:'Marketing',acc:'Acelera RH',pes:'Pessoal'};
+const catClass={neg:'tag-neg',rh:'tag-rh',mkt:'tag-mkt',acc:'tag-acc',pes:'tag-pes'};
+
+function todayKey(){const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`}
+function monthKey(){const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`}
+
+function save(){
+  localStorage.setItem('ark2_tasks',JSON.stringify(tasks));
+  localStorage.setItem('ark2_rituals',JSON.stringify(rituals));
+  localStorage.setItem('ark2_rchecks',JSON.stringify(ritualChecks));
+  localStorage.setItem('ark2_schecks',JSON.stringify(scoreChecks));
+  localStorage.setItem('ark2_clients',JSON.stringify(clients));
+  localStorage.setItem('ark2_prospects',JSON.stringify(prospects));
+  const n=new Date();
+  document.getElementById('last-update').textContent=n.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+
+// ── DATE / GREETING ────────────────────────────────────────
+function initDate(){
+  const n=new Date(),h=n.getHours();
+  document.getElementById('greeting').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', Bruno.';
+  const days=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+  const months=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  document.getElementById('date-display').textContent=`${days[n.getDay()]}, ${n.getDate()} de ${months[n.getMonth()]} de ${n.getFullYear()}`;
+  document.getElementById('last-update').textContent=n.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+
+// ── BOOK ───────────────────────────────────────────────────
+function renderInsight(){
+  const ins=BOOK.insights[insightIdx];
+  document.getElementById('insight-label').textContent=ins.label;
+  document.getElementById('insight-text').textContent=ins.text;
+  const nav=document.getElementById('insight-nav');nav.innerHTML='';
+  BOOK.insights.forEach((_,i)=>{
+    const d=document.createElement('div');d.className='insight-dot'+(i===insightIdx?' active':'');
+    d.onclick=()=>{insightIdx=i;renderInsight()};nav.appendChild(d);
+  });
+}
+function nextInsight(){insightIdx=(insightIdx+1)%BOOK.insights.length;renderInsight()}
+
+// ── KPIs ──────────────────────────────────────────────────
+function renderKPIs(){
+  const focused=tasks.filter(t=>t.focus),done=focused.filter(t=>t.done).length;
+  const urg=tasks.filter(t=>t.pri==='high'&&!t.done).length;
+  const tod=todayKey(),wk=getWeekKey();
+  const ritTod=rituals.filter(r=>(ritualChecks[r.id]||{})[tod]).length;
+  const scoreTod=SCORE_CARDS.reduce((acc,c)=>acc+c.actions.filter(a=>scoreChecks[c.id+'_'+a.id+'_'+tod]).length,0);
+  const totalScore=SCORE_CARDS.reduce((a,c)=>a+c.actions.length,0);
+  const clientsTod=clients.filter(c=>c.done&&c.doneDate===tod).length;
+  const clientsWk=clients.filter(c=>c.done&&c.weekKey===wk).length;
+  const prospectWk=prospects.filter(p=>p.done&&p.weekKey===wk).length;
+  const kpis=[
+    {label:'Foco do dia',val:`${done}/${focused.length}`,sub:'tarefas concluídas',fill:done===focused.length&&focused.length>0?'#1D9E75':'#CC3333',pct:focused.length?Math.round(done/focused.length*100):0},
+    {label:'Visitas na semana',val:`${clientsWk}/10`,sub:`${clientsTod} hoje · meta: 10`,fill:clientsWk>=10?'#1D9E75':clientsWk>=5?'#CC8800':'#185FA5',pct:Math.min(100,clientsWk*10)},
+    {label:'Rituais hoje',val:`${ritTod}/${rituals.length}`,sub:'hábitos pessoais',fill:'#534AB7',pct:rituals.length?Math.round(ritTod/rituals.length*100):0},
+    {label:'Scorecard',val:`${scoreTod}/${totalScore}`,sub:'ações profissionais',fill:'#1D9E75',pct:totalScore?Math.round(scoreTod/totalScore*100):0},
+  ];
+  const el=document.getElementById('kpi-grid');el.innerHTML='';
+  kpis.forEach(k=>{
+    el.innerHTML+=`<div class="kpi"><div class="kpi-label">${k.label}</div><div class="kpi-val">${k.val}</div><div class="kpi-sub">${k.sub}</div><div class="kpi-bar"><div class="kpi-fill" style="width:${k.pct}%;background:${k.fill}"></div></div></div>`;
+  });
+}
+
+// ── FOCUS ─────────────────────────────────────────────────
+function renderFocus(){
+  const focused=tasks.filter(t=>t.focus);
+  const pending=focused.filter(t=>!t.done);
+  const done=focused.filter(t=>t.done).length;
+  const total=focused.length;
+  document.getElementById('focus-badge').textContent=`${done}/${total}`;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('focus-pct').textContent=pct+'%';
+  document.getElementById('focus-bar').style.width=pct+'%';
+  const el=document.getElementById('focus-list');el.innerHTML='';
+  if(!total){el.innerHTML='<div style="font-size:13px;color:var(--text3);padding:6px 0">Nenhuma tarefa no foco de hoje. Adicione abaixo.</div>';return}
+  if(!pending.length){el.innerHTML='<div style="font-size:13px;color:var(--accent2);padding:6px 0;font-weight:500">✓ Todas as tarefas do foco concluídas!</div>';return}
+  pending.forEach(t=>{
+    const row=document.createElement('div');row.className='task-item';
+    row.innerHTML=`<div class="chk" onclick="toggleTask(${t.id})"></div><div class="task-body"><div class="task-text">${t.text}</div><div class="task-meta"><span class="tag ${catClass[t.cat]}">${catLabel[t.cat]}</span><div class="priority p-high"></div></div></div>`;
+    el.appendChild(row);
+  });
+  if(done>0){
+    el.innerHTML+=`<div style="font-size:11px;color:var(--text3);padding:6px 0;border-top:1px solid var(--border);margin-top:4px">${done} ${done===1?'tarefa concluída':'tarefas concluídas'} hoje ✓</div>`;
+  }
+}
+
+// ── URGENT ────────────────────────────────────────────────
+function renderUrgent(){
+  const urg=tasks.filter(t=>t.pri==='high'&&!t.focus&&!t.done);
+  document.getElementById('urg-badge').textContent=urg.length+' itens';
+  const el=document.getElementById('urg-list');el.innerHTML='';
+  if(!urg.length){el.innerHTML='<div style="font-size:13px;color:var(--text3);padding:6px 0">Tudo em dia!</div>';return}
+  urg.forEach(t=>{
+    const row=document.createElement('div');row.className='task-item';
+    row.innerHTML=`<div class="chk" onclick="toggleTask(${t.id})"></div><div class="task-body"><div class="task-text">${t.text}</div><div class="task-meta"><span class="tag ${catClass[t.cat]}">${catLabel[t.cat]}</span></div></div>`;
+    el.appendChild(row);
+  });
+}
+
+// ── BACKLOG ───────────────────────────────────────────────
+function renderBacklog(){
+  const bt=tasks.filter(t=>!t.focus&&!t.done);
+  document.getElementById('back-count').textContent=bt.length;
+  const el=document.getElementById('backlog-cats');el.innerHTML='';
+  ['neg','rh','mkt','acc','pes'].forEach(cat=>{
+    const ct=bt.filter(t=>t.cat===cat);if(!ct.length)return;
+    const sec=document.createElement('div');sec.style.marginBottom='16px';
+    sec.innerHTML=`<div class="sec-label">${catLabel[cat]}</div>`;
+    const card=document.createElement('div');card.className='card';
+    const body=document.createElement('div');body.className='card-body';
+    ct.forEach(t=>{
+      const row=document.createElement('div');row.className='task-item';
+      const pd=t.pri==='high'?'p-high':t.pri==='mid'?'p-mid':'p-low';
+      row.innerHTML=`<div class="chk${t.done?' done':''}" onclick="toggleTask(${t.id});renderAll()"></div><div class="task-body"><div class="task-text${t.done?' done':''}">${t.text}</div><div class="task-meta"><div class="priority ${pd}"></div><span style="font-size:11px;color:var(--text3)">${t.pri==='high'?'Alta':t.pri==='mid'?'Média':'Baixa'}</span></div></div><button onclick="makeFocus(${t.id})" style="font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid var(--border2);background:transparent;cursor:pointer;color:var(--text2);flex-shrink:0">→ Foco</button>`;
+      body.appendChild(row);
+    });
+    card.appendChild(body);sec.appendChild(card);el.appendChild(sec);
+  });
+}
+
+
+function renderAlerts(){
+  const alerts=[
+    {text:'Vagas.com aguarda contrapartida de custo',sub:'Gmail · urgente',cls:'notif-neg'},
+    {text:'ARIA Group — Fernando prometeu retorno (13/mai)',sub:'Verificar resposta',cls:'notif-neg'},
+    {text:'Post quarta 20/05 sem conteúdo definido',sub:'Calendário editorial',cls:'notif-gold'},
+    {text:'Proposta Ogea enviada em 18/05',sub:'Aguardar aceite',cls:'notif-green'},
+  ];
+  const el=document.getElementById('alerts-list');el.innerHTML='';
+  alerts.forEach(a=>{el.innerHTML+=`<div class="notif ${a.cls}"><div><div class="notif-text">${a.text}</div><div class="notif-label">${a.sub}</div></div></div>`});
+}
+
+// ── POMODORO ──────────────────────────────────────────────
+let pomoSecs=25*60,pomoRunning=false,pomoInterval=null,pomoSessions=0;
+document.getElementById('pomo-tip').textContent=deepWorkTips[Math.floor(Math.random()*deepWorkTips.length)];
+function pad2(n){return String(n).padStart(2,'0')}
+function updatePomoDisplay(){
+  document.getElementById('pomo-time').textContent=`${pad2(Math.floor(pomoSecs/60))}:${pad2(pomoSecs%60)}`;
+  document.getElementById('pomo-fill').style.width=(pomoSecs/1500*100)+'%';
+}
+function renderPomoSessions(){
+  const el=document.getElementById('pomo-sessions');el.innerHTML='';
+  for(let i=0;i<4;i++){const d=document.createElement('div');d.className='session-dot'+(i<pomoSessions?' filled':'');el.appendChild(d)}
+}
+function pomodoroStart(){
+  if(pomoRunning)return;pomoRunning=true;
+  document.getElementById('pomo-start').style.display='none';
+  document.getElementById('pomo-pause').style.display='';
+  document.getElementById('pomo-label').textContent='Em foco — sem distrações';
+  document.getElementById('pomo-tip').textContent=deepWorkTips[Math.floor(Math.random()*deepWorkTips.length)];
+  pomoInterval=setInterval(()=>{
+    pomoSecs--;updatePomoDisplay();
+    if(pomoSecs<=0){
+      clearInterval(pomoInterval);pomoRunning=false;pomoSessions=Math.min(4,pomoSessions+1);
+      document.getElementById('pomo-start').style.display='';
+      document.getElementById('pomo-pause').style.display='none';
+      document.getElementById('pomo-label').textContent='Bloco concluído! Descanse 5 min.';
+      pomoSecs=25*60;updatePomoDisplay();renderPomoSessions();
+      showToast('⏱ Pomodoro concluído! Descanse 5 minutos.');
+    }
+  },1000);
+}
+function pomodoroPause(){
+  clearInterval(pomoInterval);pomoRunning=false;
+  document.getElementById('pomo-start').style.display='';
+  document.getElementById('pomo-pause').style.display='none';
+  document.getElementById('pomo-label').textContent='Pausado';
+}
+function pomodoroReset(){
+  clearInterval(pomoInterval);pomoRunning=false;pomoSecs=25*60;updatePomoDisplay();
+  document.getElementById('pomo-start').style.display='';
+  document.getElementById('pomo-pause').style.display='none';
+  document.getElementById('pomo-label').textContent='Pronto para começar';
+}
+
+// ── RITUALS ───────────────────────────────────────────────
+function renderRituals(){
+  const n=new Date();
+  const months=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  document.getElementById('ritual-month-label').textContent=`${months[n.getMonth()]} ${n.getFullYear()} — marque cada dia que realizou o ritual`;
+  const daysInMonth=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();
+  const todayD=n.getDate(),mk=monthKey();
+  const el=document.getElementById('ritual-grid');el.innerHTML='';
+  rituals.forEach(r=>{
+    const checks=ritualChecks[r.id]||{};
+    const doneThisMonth=Object.keys(checks).filter(k=>k.startsWith(mk)).length;
+    // streak
+    let streak=0;
+    for(let d=todayD;d>=1;d--){
+      const dk=`${mk}-${String(d).padStart(2,'0')}`;
+      if(checks[dk])streak++;else break;
+    }
+    const todayDone=checks[todayKey()];
+    const card=document.createElement('div');card.className='ritual-card';
+    let dayGrid='';
+    for(let d=1;d<=daysInMonth;d++){
+      const dk=`${mk}-${String(d).padStart(2,'0')}`;
+      const isDone=checks[dk];const isToday=d===todayD;
+      dayGrid+=`<div class="mday${isDone?' done':''}${isToday&&!isDone?' today':''}" onclick="toggleRitual('${r.id}','${dk}')" title="Dia ${d}">${d}</div>`;
+    }
+    card.innerHTML=`
+      <div class="ritual-icon-wrap">${r.icon}</div>
+      <div class="ritual-name">${r.name}</div>
+      <div class="ritual-sub">${r.desc}</div>
+      <div class="ritual-today">
+        <div class="ritual-chk${todayDone?' done':''}" onclick="toggleRitual('${r.id}','${todayKey()}')"></div>
+        <div class="ritual-today-label">${todayDone?'Feito hoje ✓':'Marcar hoje'}</div>
+      </div>
+      <div class="month-grid">${dayGrid}</div>
+      <div class="ritual-stats">
+        <div><div class="ritual-stat-val">${doneThisMonth}</div><div class="ritual-stat-label">dias este mês</div></div>
+        <div><div class="ritual-stat-val">${Math.round(doneThisMonth/daysInMonth*100)}%</div><div class="ritual-stat-label">consistência</div></div>
+        ${streak>1?`<div class="ritual-streak">🔥 ${streak} dias seguidos</div>`:''}
+      </div>`;
+    el.appendChild(card);
+  });
+}
+function toggleRitual(rid,dk){
+  if(!ritualChecks[rid])ritualChecks[rid]={};
+  if(ritualChecks[rid][dk])delete ritualChecks[rid][dk];
+  else ritualChecks[rid][dk]=true;
+  save();renderRituals();renderKPIs();
+}
+
+// ── SCORECARD ─────────────────────────────────────────────
+function renderScorecard(){
+  const tod=todayKey(),mk=monthKey();
+  const el=document.getElementById('score-grid');el.innerHTML='';
+  SCORE_CARDS.forEach(c=>{
+    const doneToday=c.actions.filter(a=>scoreChecks[c.id+'_'+a.id+'_'+tod]).length;
+    const pct=Math.round(doneToday/c.actions.length*100);
+    const circ=2*Math.PI*18;
+    const card=document.createElement('div');card.className='score-card';
+    let acts='';
+    c.actions.forEach(a=>{
+      const k=c.id+'_'+a.id+'_'+tod;
+      const done=!!scoreChecks[k];
+      acts+=`<div class="score-action" onclick="toggleScore('${c.id}','${a.id}')">
+        <div class="score-action-chk${done?' done':''}"></div>
+        <div class="score-action-text${done?' done':''}">${a.text}</div>
+      </div>`;
+    });
+    // calendar dots for the month
+    const n=new Date();const days=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();
+    let calDots='';
+    for(let d=1;d<=days;d++){
+      const dk=`${mk}-${String(d).padStart(2,'0')}`;
+      const dayScore=c.actions.filter(a=>scoreChecks[c.id+'_'+a.id+'_'+dk]).length;
+      const ratio=dayScore/c.actions.length;
+      const bg=ratio===0?'var(--surface2)':ratio<0.5?'#F5EED8':ratio<1?'#C0DD97':'#1D9E75';
+      calDots+=`<div style="width:14px;height:14px;border-radius:3px;background:${bg};display:inline-block;margin:1px" title="Dia ${d}: ${dayScore}/${c.actions.length}"></div>`;
+    }
+    card.innerHTML=`
+      <div class="score-header"><span class="score-icon">${c.icon}</span><span class="score-name">${c.name}</span></div>
+      <div class="score-desc">${c.desc}</div>
+      <div class="score-actions-list">${acts}</div>
+      <div class="score-ring-wrap">
+        <div class="score-ring">
+          <svg width="44" height="44" viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="18" fill="none" stroke="var(--surface2)" stroke-width="4"/>
+            <circle cx="22" cy="22" r="18" fill="none" stroke="${pct===100?'#1D9E75':'var(--accent2)'}" stroke-width="4"
+              stroke-dasharray="${circ}" stroke-dashoffset="${circ*(1-pct/100)}" stroke-linecap="round"/>
+          </svg>
+          <div class="score-ring-val">${pct}%</div>
+        </div>
+        <div class="score-ring-label"><strong>${doneToday}/${c.actions.length} hoje</strong>Clique em cada ação ao completar</div>
+      </div>`;
+    el.appendChild(card);
+  });
+  // calendar section
+  const calEl=document.getElementById('score-calendar');
+  let html='<div style="display:flex;gap:16px;flex-wrap:wrap">';
+  SCORE_CARDS.forEach(c=>{
+    const n=new Date();const days=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();
+    let dots='';
+    for(let d=1;d<=days;d++){
+      const dk=`${mk}-${String(d).padStart(2,'0')}`;
+      const dayScore=c.actions.filter(a=>scoreChecks[c.id+'_'+a.id+'_'+dk]).length;
+      const ratio=dayScore/c.actions.length;
+      const bg=ratio===0?'var(--surface2)':ratio<0.5?'#F5EED8':ratio<1?'#C0DD97':'#1D9E75';
+      dots+=`<div style="width:13px;height:13px;border-radius:3px;background:${bg};display:inline-block;margin:1px" title="${c.name} dia ${d}: ${dayScore}/${c.actions.length}"></div>`;
+    }
+    html+=`<div style="margin-bottom:8px"><div style="font-size:11px;color:var(--text2);font-weight:500;margin-bottom:4px">${c.icon} ${c.name}</div><div>${dots}</div></div>`;
+  });
+  html+='</div><div style="font-size:11px;color:var(--text3);margin-top:8px;display:flex;gap:12px;align-items:center"><span>Legenda:</span><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:var(--surface2);display:inline-block"></span>0%</span><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#F5EED8;display:inline-block"></span>1–49%</span><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#C0DD97;display:inline-block"></span>50–99%</span><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#1D9E75;display:inline-block"></span>100%</span></div>';
+  calEl.innerHTML=html;
+}
+function toggleScore(cid,aid){
+  const k=cid+'_'+aid+'_'+todayKey();
+  if(scoreChecks[k])delete scoreChecks[k];else scoreChecks[k]=true;
+  save();renderScorecard();renderKPIs();
+}
+
+// ── TASK ACTIONS ──────────────────────────────────────────
+function toggleTask(id){const t=tasks.find(t=>t.id===id);if(t){t.done=!t.done;save();renderAll()}}
+function makeFocus(id){const t=tasks.find(t=>t.id===id);if(t){t.focus=true;save();renderAll();showToast('Tarefa adicionada ao foco do dia!')}}
+function addFocusTask(){
+  const txt=document.getElementById('focus-input').value.trim();if(!txt)return;
+  const cat=document.getElementById('focus-cat').value;
+  tasks.push({id:nextId++,text:txt,cat,pri:'high',focus:true,done:false});
+  document.getElementById('focus-input').value='';
+  save();renderAll();showToast('Adicionada ao foco!');
+}
+document.getElementById('focus-input').addEventListener('keydown',e=>{if(e.key==='Enter')addFocusTask()});
+
+// ── MODAL ─────────────────────────────────────────────────
+function openModal(t){document.getElementById('modal-'+t).classList.add('open')}
+function closeModal(t){document.getElementById('modal-'+t).classList.remove('open')}
+function saveTask(){
+  const txt=document.getElementById('mt-text').value.trim();if(!txt)return;
+  tasks.push({id:nextId++,text:txt,cat:document.getElementById('mt-cat').value,pri:document.getElementById('mt-pri').value,focus:document.getElementById('mt-focus').value==='yes',done:false});
+  document.getElementById('mt-text').value='';save();renderAll();closeModal('task');showToast('Tarefa salva!');
+}
+function saveRitual(){
+  const name=document.getElementById('mr-name').value.trim();if(!name)return;
+  const icon=document.getElementById('mr-icon').value.trim()||'✅';
+  const desc=document.getElementById('mr-desc').value.trim()||'';
+  const id='r'+Date.now();
+  rituals.push({id,icon,name,desc});
+  document.getElementById('mr-name').value='';document.getElementById('mr-icon').value='';document.getElementById('mr-desc').value='';
+  save();renderRituals();closeModal('ritual');showToast('Ritual adicionado!');
+}
+document.querySelectorAll('.modal-overlay').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')})});
+
+// ── SECTIONS ─────────────────────────────────────────────
+function showSection(s,el){
+  document.querySelectorAll('.main').forEach(m=>m.classList.remove('active'));
+  document.getElementById('main-'+s).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+  renderAll();
+}
+
+// ── TOAST ─────────────────────────────────────────────────
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ── CLIENTS ───────────────────────────────────────────────
+function addClient(){
+  const inp=document.getElementById('client-input');
+  const name=inp.value.trim();if(!name)return;
+  const tod=todayKey(),wk=getWeekKey();
+  clients.push({id:'c'+Date.now(),name,addedDate:tod,weekKey:wk,done:false,doneDate:null});
+  inp.value='';save();renderClients();renderKPIs();
+  showToast('Cliente adicionado!');
+}
+
+function toggleClient(id){
+  const c=clients.find(c=>c.id===id);if(!c)return;
+  c.done=!c.done;c.doneDate=c.done?todayKey():null;
+  save();renderClients();renderKPIs();
+}
+
+function removeClient(id){
+  clients=clients.filter(c=>c.id!==id);save();renderClients();renderKPIs();
+}
+
+function clearDoneClients(){
+  clients=clients.filter(c=>!c.done);save();renderClients();renderKPIs();
+  showToast('Concluídos removidos!');
+}
+
+function renderClients(){
+  const tod=todayKey(),wk=getWeekKey();
+  // auto-purge clients from previous weeks (keep for history display only if done)
+  const curWeekClients=clients.filter(c=>c.weekKey===wk||!c.weekKey);
+  // if week changed, archive done ones
+  if(clients.some(c=>c.weekKey&&c.weekKey!==wk&&!c.done)){
+    clients=clients.filter(c=>c.weekKey===wk||c.done);save();
+  }
+  const todayDone=clients.filter(c=>c.done&&c.doneDate===tod).length;
+  const weekDone=clients.filter(c=>c.done&&c.weekKey===wk).length;
+  document.getElementById('clients-today-count').textContent=todayDone;
+  document.getElementById('clients-week-count').textContent=weekDone;
+  document.getElementById('clients-badge').textContent=`${todayDone} hoje`;
+
+  // week label
+  const n=new Date();const day=n.getDay()||7;
+  const mon=new Date(n);mon.setDate(n.getDate()-day+1);
+  const sun=new Date(mon);sun.setDate(mon.getDate()+6);
+  const fmt=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+  document.getElementById('clients-week-label').textContent=`Semana ${fmt(mon)} – ${fmt(sun)}`;
+
+  const el=document.getElementById('clients-list');el.innerHTML='';
+  const show=clients.filter(c=>c.weekKey===wk||!c.weekKey);
+  if(!show.length){
+    el.innerHTML='<div style="font-size:13px;color:var(--text3);padding:6px 0">Nenhum cliente na lista. Adicione abaixo.</div>';
+    return;
+  }
+  // pending first, then done
+  [...show].sort((a,b)=>a.done-b.done).forEach(c=>{
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)';
+    row.innerHTML=`
+      <div class="chk${c.done?' done':''}" onclick="toggleClient('${c.id}')" style="flex-shrink:0"></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;color:${c.done?'var(--text3)':'var(--text)'};${c.done?'text-decoration:line-through':''}">${c.name}</div>
+        ${c.done?`<div style="font-size:10px;color:var(--text3)">Falado em ${c.doneDate===tod?'hoje':c.doneDate}</div>`:`<div style="font-size:10px;color:var(--text3)">Adicionado ${c.addedDate===tod?'hoje':c.addedDate}</div>`}
+      </div>
+      <div onclick="removeClient('${c.id}')" style="cursor:pointer;color:var(--text3);font-size:16px;padding:0 4px;line-height:1" title="Remover">×</div>`;
+    el.appendChild(row);
+  });
+}
+
+// ── PROSPECTS ─────────────────────────────────────────────
+const PROSPECT_WEEK_GOAL=10;
+
+function addProspect(){
+  const inp=document.getElementById('prospect-input');
+  const name=inp.value.trim();if(!name)return;
+  prospects.push({id:'p'+Date.now(),name,weekKey:getWeekKey(),done:false,doneDate:null});
+  inp.value='';save();renderProspects();renderKPIs();
+  showToast('Cliente adicionado à lista!');
+}
+
+function toggleProspect(id){
+  const p=prospects.find(p=>p.id===id);if(!p)return;
+  p.done=!p.done;p.doneDate=p.done?todayKey():null;
+  save();renderProspects();renderKPIs();
+}
+
+function removeProspect(id){
+  prospects=prospects.filter(p=>p.id!==id);save();renderProspects();renderKPIs();
+}
+
+function clearDoneProspects(){
+  prospects=prospects.filter(p=>!p.done);save();renderProspects();renderKPIs();
+  showToast('Contatados removidos!');
+}
+
+function renderProspects(){
+  const wk=getWeekKey();
+  // purge old weeks
+  if(prospects.some(p=>p.weekKey&&p.weekKey!==wk)){
+    prospects=prospects.filter(p=>p.weekKey===wk);save();
+  }
+  const weekDone=prospects.filter(p=>p.done&&p.weekKey===wk).length;
+  const pending=prospects.filter(p=>!p.done&&p.weekKey===wk);
+  const pct=Math.min(100,Math.round(weekDone/PROSPECT_WEEK_GOAL*100));
+
+  document.getElementById('prospect-badge').textContent=`${pending.length} pendentes`;
+  document.getElementById('prospect-meta-label').textContent=`${weekDone} / ${PROSPECT_WEEK_GOAL}`;
+  document.getElementById('prospect-meta-bar').style.width=pct+'%';
+  document.getElementById('prospect-meta-bar').style.background=
+    weekDone>=PROSPECT_WEEK_GOAL?'#1D9E75':weekDone>=5?'#CC8800':'#185FA5';
+
+  // week label
+  const n=new Date(),day=n.getDay()||7;
+  const mon=new Date(n);mon.setDate(n.getDate()-day+1);
+  const sun=new Date(mon);sun.setDate(mon.getDate()+6);
+  const fmt=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+  document.getElementById('prospect-week-label').textContent=
+    `Semana ${fmt(mon)} – ${fmt(sun)} · zera toda segunda às 00:00`;
+
+  const el=document.getElementById('prospect-list');el.innerHTML='';
+  const all=prospects.filter(p=>p.weekKey===wk);
+  if(!all.length){
+    el.innerHTML='<div style="font-size:13px;color:var(--text3);padding:6px 0">Nenhum cliente na lista. Adicione abaixo.</div>';
+    return;
+  }
+  // pending first
+  [...all].sort((a,b)=>a.done-b.done).forEach(p=>{
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)';
+    row.innerHTML=`
+      <div class="chk${p.done?' done':''}" onclick="toggleProspect('${p.id}')" style="flex-shrink:0"></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;color:${p.done?'var(--text3)':'var(--text)'};${p.done?'text-decoration:line-through':''}">${p.name}</div>
+        ${p.done?`<div style="font-size:10px;color:var(--accent2)">✓ Contatado em ${p.doneDate===todayKey()?'hoje':p.doneDate}</div>`:''}
+      </div>
+      <div onclick="removeProspect('${p.id}')" style="cursor:pointer;color:var(--text3);font-size:16px;padding:0 4px;line-height:1" title="Remover">×</div>`;
+    el.appendChild(row);
+  });
+}
+
+// ── RENDER ALL ────────────────────────────────────────────
+function renderAll(){renderFocus();renderUrgent();renderBacklog();renderKPIs();renderScorecard();renderRituals();renderClients();renderProspects()}
+
+// ── INIT ─────────────────────────────────────────────────
+initDate();renderInsight();renderAll();renderAlerts();renderPomoSessions();updatePomoDisplay();
+document.getElementById('client-input').addEventListener('keydown',e=>{if(e.key==='Enter')addClient()});
+document.getElementById('prospect-input').addEventListener('keydown',e=>{if(e.key==='Enter')addProspect()});
+// auto-reset checks at midnight
+(function scheduleReset(){
+  const n=new Date(),ms=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n;
+  setTimeout(()=>{renderAll();scheduleReset()},ms);
+})();
+</script>
+</body>
+</html>
